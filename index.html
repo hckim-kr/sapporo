@@ -4,38 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SAPPORO, IN SNOW — Winter Getaway for Two</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Pretendard Font -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
-          },
-          colors: {
-            snow: {
-              50: '#f8fafc',
-              100: '#f0f7ff',
-              200: '#e0f0fe',
-              300: '#bae2fd',
-              500: '#0284c7',
-              700: '#0369a1',
-              900: '#0c4a6e',
-            },
-            sapporo: {
-              night: '#0a192f',
-              accent: '#38bdf8',
-              gold: '#fbbf24',
-              crimson: '#ef4444',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <meta name="theme-color" content="#0a192f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sapporo">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <!-- Pretendard Font (온라인일 때 받아 기기에 캐시, 오프라인이면 시스템 글꼴로 대체) -->
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     body {
       font-family: 'Pretendard', sans-serif;
@@ -193,8 +170,13 @@
     .local-budget-metric strong { display:block; margin-top:4px; font-size:1.23rem; font-weight:900; letter-spacing:-.025em; font-variant-numeric:tabular-nums; }
     .budget-help { color:#475569; font-size:.76rem; line-height:1.65; }
     .budget-help li { margin-top:3px; }
+    /* 지출 장부 입력칸 */
+    .ledger-input { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0f172a; font-size: 16px; font-weight: 500; }
+    .ledger-input:focus { outline: 2px solid #fb7185; outline-offset: 0; border-color: #fb7185; }
 
   </style>
+  <!-- Tailwind CSS: 오프라인에서도 깨지지 않도록 페이지 안에 내장 (npm run build:css 로 재생성) -->
+  <style id="tailwind-css">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.col-span-1{grid-column:span 1/span 1}.col-span-2{grid-column:span 2/span 2}.-my-2{margin-top:-.5rem;margin-bottom:-.5rem}.mx-auto{margin-left:auto;margin-right:auto}.-mt-0{margin-top:0}.-mt-0\.5{margin-top:-.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-6{margin-bottom:1.5rem}.mr-2{margin-right:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-\[1px\]{margin-top:1px}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-\[12\%\]{width:12%}.w-\[14\%\]{width:14%}.w-\[15\%\]{width:15%}.w-\[16\%\]{width:16%}.w-\[18\%\]{width:18%}.w-\[25\%\]{width:25%}.w-\[28\%\]{width:28%}.w-\[45\%\]{width:45%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.rotate-0{--tw-rotate:0deg}.rotate-0,.rotate-180{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-180{--tw-rotate:180deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis;white-space:nowrap}.whitespace-normal{white-space:normal}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/70{border-color:hsla(48,97%,77%,.7)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.border-sky-400\/30{border-color:rgba(56,189,248,.3)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-700\/50{border-color:rgba(51,65,85,.5)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-l-amber-500{--tw-border-opacity:1;border-left-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-l-cyan-500{--tw-border-opacity:1;border-left-color:rgb(6 182 212/var(--tw-border-opacity,1))}.border-l-emerald-500{--tw-border-opacity:1;border-left-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-l-indigo-500{--tw-border-opacity:1;border-left-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-l-rose-500{--tw-border-opacity:1;border-left-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-l-sky-500{--tw-border-opacity:1;border-left-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-l-violet-500{--tw-border-opacity:1;border-left-color:rgb(139 92 246/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/40{background-color:rgba(255,251,235,.4)}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/80{background-color:rgba(255,251,235,.8)}.bg-cyan-100{--tw-bg-opacity:1;background-color:rgb(207 250 254/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/60{background-color:rgba(236,253,245,.6)}.bg-emerald-50\/80{background-color:rgba(236,253,245,.8)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/80{background-color:rgba(255,241,242,.8)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-sapporo-night{--tw-bg-opacity:1;background-color:rgb(10 25 47/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/60{background-color:rgba(240,249,255,.6)}.bg-sky-50\/70{background-color:rgba(240,249,255,.7)}.bg-sky-50\/80{background-color:rgba(240,249,255,.8)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-sky-500\/20{background-color:rgba(14,165,233,.2)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-100\/90{background-color:rgba(241,245,249,.9)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/50{background-color:rgba(248,250,252,.5)}.bg-slate-50\/80{background-color:rgba(248,250,252,.8)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-violet-50\/30{background-color:rgba(245,243,255,.3)}.bg-violet-50\/60{background-color:rgba(245,243,255,.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-\[radial-gradient\(\#38bdf8_1px\2c transparent_1px\)\]{background-image:radial-gradient(#38bdf8 1px,transparent 0)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-rose-50{--tw-gradient-from:#fff1f2 var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,241,242,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sapporo-night{--tw-gradient-from:#0a192f var(--tw-gradient-from-position);--tw-gradient-to:rgba(10,25,47,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-200{--tw-gradient-from:#bae6fd var(--tw-gradient-from-position);--tw-gradient-to:rgba(186,230,253,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-50{--tw-gradient-from:#f0f9ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(240,249,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgba(15,23,42,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#0f172a var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-white{--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fff var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-rose-50{--tw-gradient-to:#fff1f2 var(--tw-gradient-to-position)}.to-rose-50\/50{--tw-gradient-to:rgba(255,241,242,.5) var(--tw-gradient-to-position)}.to-sky-300{--tw-gradient-to:#7dd3fc var(--tw-gradient-to-position)}.to-sky-50{--tw-gradient-to:#f0f9ff var(--tw-gradient-to-position)}.to-sky-50\/50{--tw-gradient-to:rgba(240,249,255,.5) var(--tw-gradient-to-position)}.to-slate-800{--tw-gradient-to:#1e293b var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-12{padding-bottom:3rem}.pb-3{padding-bottom:.75rem}.pt-1{padding-top:.25rem}.pt-10{padding-top:2.5rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-cyan-700{--tw-text-opacity:1;color:rgb(14 116 144/var(--tw-text-opacity,1))}.text-cyan-800{--tw-text-opacity:1;color:rgb(21 94 117/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-300\/80{color:rgba(125,211,252,.8)}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-transparent{color:transparent}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-violet-800{--tw-text-opacity:1;color:rgb(91 33 182/var(--tw-text-opacity,1))}.text-violet-950{--tw-text-opacity:1;color:rgb(46 16 101/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-10{opacity:.1}.opacity-60{opacity:.6}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-slate-800{--tw-ring-opacity:1;--tw-ring-color:rgb(30 41 59/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.\[background-size\:20px_20px\]{background-size:20px 20px}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-600:hover{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-800\/60:hover{background-color:rgba(30,41,59,.6)}.hover\:text-sky-900:hover{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:sticky{position:sticky}.sm\:top-\[64px\]{top:64px}.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:col-span-6{grid-column:span 6/span 6}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-start{align-items:flex-start}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-2{gap:.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-right{text-align:right}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -1171,7 +1153,7 @@
             <span class="text-2xl p-2 rounded-xl bg-rose-100 text-rose-600">📝</span>
             <div>
               <h3 class="text-base sm:text-lg font-bold text-slate-900">현지 지출 기록장부 (결산용)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">여행 후 영수증과 카드 내역을 말씀해 주시면 장부를 작성해 드립니다.</p>
+              <p class="text-xs text-slate-500 mt-0.5">현지에서 쓴 돈을 바로 입력하세요. 오프라인에서도 저장되고 온라인에 자동 동기화됩니다.</p>
             </div>
           </div>
           <button class="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-700 bg-white border border-rose-300 hover:bg-rose-50 transition flex items-center gap-1.5 shadow-sm shrink-0">
@@ -1181,55 +1163,86 @@
         </div>
 
         <div id="section-actual-ledger" class="space-y-4">
+          <!-- 동기화 상태 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="syncStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-bold bg-slate-200 text-slate-600">⏳ 불러오는 중…</span>
+            <button type="button" onclick="ledgerOpenSettings()" class="px-2.5 py-1 rounded-lg font-semibold text-slate-600 bg-white border border-slate-300 hover:bg-slate-50">⚙️ 온라인 저장 설정</button>
+          </div>
+
           <!-- Live Settlement Metrics Summary -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sticky top-[64px] z-40 bg-slate-100 py-2 -my-2">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:sticky sm:top-[64px] z-40 bg-slate-100 py-2 -my-2">
             <div class="glass-card p-3.5 rounded-xl border border-rose-200 bg-rose-50/80 shadow-sm">
               <span class="text-[11px] font-bold text-rose-700 block">총 지출액</span>
-              <strong class="text-lg font-black text-rose-600 block mt-0.5">0엔</strong>
-              <span class="text-[10px] text-slate-400">약 0원</span>
+              <strong id="ledgerTotal" class="text-lg font-black text-rose-600 block mt-0.5">0엔</strong>
+              <span id="ledgerTotalKrw" class="text-[10px] text-slate-400">약 0원</span>
             </div>
             <div class="glass-card p-3.5 rounded-xl border border-sky-200 bg-sky-50/80 shadow-sm">
               <span class="text-[11px] font-bold text-sky-700 block">카드 사용</span>
-              <strong class="text-lg font-black text-sky-700 block mt-0.5">0엔</strong>
+              <strong id="ledgerCard" class="text-lg font-black text-sky-700 block mt-0.5">0엔</strong>
               <span class="text-[10px] text-slate-400">트래블카드</span>
             </div>
             <div class="glass-card p-3.5 rounded-xl border border-amber-200 bg-amber-50/80 shadow-sm">
               <span class="text-[11px] font-bold text-amber-700 block">현금 사용</span>
-              <strong class="text-lg font-black text-amber-700 block mt-0.5">0엔</strong>
+              <strong id="ledgerCash" class="text-lg font-black text-amber-700 block mt-0.5">0엔</strong>
               <span class="text-[10px] text-slate-400">동전/지폐</span>
             </div>
             <div class="glass-card p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/80 shadow-sm">
               <span class="text-[11px] font-bold text-emerald-700 block">남은 돈 (15만엔 기준)</span>
-              <strong class="text-lg font-black text-emerald-700 block mt-0.5">150,000엔</strong>
-              <span class="text-[10px] text-emerald-600">100% 남음</span>
+              <strong id="ledgerLeft" class="text-lg font-black text-emerald-700 block mt-0.5">150,000엔</strong>
+              <span id="ledgerLeftPct" class="text-[10px] text-emerald-600">100% 남음</span>
             </div>
           </div>
 
-          <!-- Empty Ledger Table Ready for Entry -->
+          <!-- 지출 입력 폼 -->
+          <form id="ledgerForm" class="glass-card p-4 rounded-2xl border border-rose-200 grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-sm" autocomplete="off">
+            <input type="hidden" name="id">
+            <label class="col-span-1 sm:col-span-1 flex flex-col gap-1 text-[11px] font-bold text-slate-500">일자
+              <select name="day" class="ledger-input">
+                <option value="1/26">1/26 (화) 1일차</option>
+                <option value="1/27">1/27 (수) 2일차</option>
+                <option value="1/28">1/28 (목) 3일차</option>
+                <option value="1/29">1/29 (금) 4일차</option>
+                <option value="1/30">1/30 (토) 5일차</option>
+              </select>
+            </label>
+            <label class="col-span-1 sm:col-span-1 flex flex-col gap-1 text-[11px] font-bold text-slate-500">결제 수단
+              <select name="pay" class="ledger-input">
+                <option value="card">💳 카드</option>
+                <option value="cash">💴 현금</option>
+              </select>
+            </label>
+            <label class="col-span-2 sm:col-span-2 flex flex-col gap-1 text-[11px] font-bold text-slate-500">사용처
+              <input name="place" required maxlength="60" placeholder="예) 돈키호테, 라멘신겐" class="ledger-input">
+            </label>
+            <label class="col-span-1 sm:col-span-1 flex flex-col gap-1 text-[11px] font-bold text-slate-500">금액 (엔)
+              <input name="amount" required inputmode="numeric" pattern="[0-9,]*" placeholder="0" class="ledger-input text-right">
+            </label>
+            <label class="col-span-1 sm:col-span-1 flex flex-col gap-1 text-[11px] font-bold text-slate-500">메모
+              <input name="memo" maxlength="80" placeholder="선택" class="ledger-input">
+            </label>
+            <div class="col-span-2 sm:col-span-6 flex gap-2 justify-end">
+              <button type="button" id="ledgerCancel" onclick="ledgerResetForm()" class="hidden px-4 py-2 rounded-lg text-xs font-bold text-slate-600 bg-white border border-slate-300">취소</button>
+              <button type="submit" id="ledgerSubmit" class="px-5 py-2 rounded-lg text-xs font-bold text-white bg-rose-500 hover:bg-rose-600 shadow-sm">+ 지출 추가</button>
+            </div>
+          </form>
+
+          <!-- Ledger Table -->
           <div class="table-wrap mt-2">
             <table class="unified-table text-xs sm:text-sm" aria-label="실제 지출 기록장부">
               <thead class="bg-slate-100/90 text-slate-700 font-bold border-b border-slate-200">
                 <tr>
                   <th class="py-3 px-4 w-[12%]">일자</th>
-                  <th class="py-3 px-4 w-[32%]">사용처</th>
-                  <th class="py-3 px-4 w-[16%] text-center">결제 수단</th>
-                  <th class="py-3 px-4 w-[18%] text-right">금액 (엔화)</th>
-                  <th class="py-3 px-4 w-[22%]">메모</th>
+                  <th class="py-3 px-4 w-[28%]">사용처</th>
+                  <th class="py-3 px-4 w-[14%] text-center">결제 수단</th>
+                  <th class="py-3 px-4 w-[16%] text-right">금액 (엔화)</th>
+                  <th class="py-3 px-4 w-[18%]">메모</th>
+                  <th class="py-3 px-4 w-[12%] text-center">관리</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 text-slate-600">
-                <tr>
-                  <td colspan="5" class="py-12 text-center text-slate-400 whitespace-normal px-4">
-                    <span class="block text-3xl mb-2.5 opacity-60">🧾</span>
-                    <p class="font-bold text-slate-700 text-sm mb-1">아직 기록된 지출 내역이 없습니다.</p>
-                    <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                      여행을 마치신 후 사용하신 내역과 영수증을 말씀해 주시면, 항목별로 완벽하게 정리하여 드립니다.
-                    </p>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody id="ledgerBody" class="divide-y divide-slate-100 text-slate-600"></tbody>
             </table>
           </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">※ 원화 환산은 트래블카드 실제 충전 평균 환율(1,264,675원 ÷ 150,000엔 ≈ 8.43원/엔) 기준입니다. 입력한 내용은 이 기기에 즉시 저장되고, 인터넷이 연결되면 온라인에 자동으로 올라가 함께 보는 사람의 화면에도 실시간 반영됩니다.</p>
         </div>
       </section>
 
@@ -1399,6 +1412,261 @@
           card.style.display = 'none';
         }
       });
+    }
+
+    // ==========================================
+    // 현지 지출 기록장부: 오프라인 우선 저장 + 온라인 실시간 동기화
+    // - 입력 즉시 이 기기(localStorage)에 저장 → 비행기모드에서도 유지
+    // - 인터넷 연결 시 Firebase Realtime Database에 자동 업로드
+    // - 다른 기기에서 입력한 내용도 실시간으로 받아옴
+    // ==========================================
+    // 온라인 저장소 주소 (Firebase Realtime Database URL). 비워두면 화면의 "⚙️ 온라인 저장 설정"에서 입력한 값을 사용합니다.
+    const LEDGER_DB_URL = '';
+    const LEDGER_PATH = 'trips/sapporo-2027/ledger';
+    const LEDGER_BUDGET_YEN = 150000;
+    const KRW_PER_YEN = 1264675 / 150000; // 트래블카드 실제 충전 평균 환율
+    const LS_KEY = 'sapporo-ledger-v1';
+    const LS_URL_KEY = 'sapporo-ledger-db-url';
+
+    const ledger = (() => {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) {}
+      return {
+        remote: saved.remote || {},   // 마지막으로 확인한 온라인 데이터
+        pending: saved.pending || {}, // 아직 온라인에 못 올린 변경 (id → 항목, 삭제는 null)
+        stream: null, connected: false, error: '', flushing: false, retryTimer: null,
+      };
+    })();
+
+    function ledgerDbUrl() {
+      return (localStorage.getItem(LS_URL_KEY) || LEDGER_DB_URL || '').trim().replace(/\/+$/, '');
+    }
+    function ledgerBase() { const u = ledgerDbUrl(); return u ? u + '/' + LEDGER_PATH : ''; }
+
+    function ledgerPersist() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ remote: ledger.remote, pending: ledger.pending })); } catch (e) {}
+    }
+
+    function ledgerEntries() {
+      const merged = Object.assign({}, ledger.remote);
+      for (const [id, v] of Object.entries(ledger.pending)) {
+        if (v === null) delete merged[id]; else merged[id] = v;
+      }
+      return Object.entries(merged)
+        .filter(([, v]) => v && typeof v === 'object')
+        .map(([id, v]) => Object.assign({ id }, v))
+        .sort((a, b) => (a.day || '').localeCompare(b.day || '', undefined, { numeric: true }) || (a.createdAt || 0) - (b.createdAt || 0));
+    }
+
+    const fmtYen = n => Math.round(n).toLocaleString('ko-KR') + '엔';
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function ledgerRender() {
+      const items = ledgerEntries();
+      const body = document.getElementById('ledgerBody');
+      if (!body) return;
+      if (!items.length) {
+        body.innerHTML = '<tr><td colspan="6" class="py-12 text-center text-slate-400 whitespace-normal px-4">' +
+          '<span class="block text-3xl mb-2.5 opacity-60">🧾</span>' +
+          '<p class="font-bold text-slate-700 text-sm mb-1">아직 기록된 지출 내역이 없습니다.</p>' +
+          '<p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">위 입력칸에 사용처와 금액을 넣고 <strong>+ 지출 추가</strong>를 누르세요.</p></td></tr>';
+      } else {
+        body.innerHTML = items.map(it => {
+          const waiting = Object.prototype.hasOwnProperty.call(ledger.pending, it.id);
+          const pill = it.pay === 'cash' ? '<span class="pill-cash px-2 py-0.5 rounded-full text-[11px] font-bold">현금</span>' : '<span class="pill-card px-2 py-0.5 rounded-full text-[11px] font-bold">카드</span>';
+          return '<tr>' +
+            '<td class="py-2.5 px-4 font-semibold text-slate-800">' + esc(it.day) + '</td>' +
+            '<td class="py-2.5 px-4 font-medium text-slate-900 whitespace-normal">' + esc(it.place) + (waiting ? ' <span title="온라인 업로드 대기" class="text-[10px] text-amber-600">⏳</span>' : '') + '</td>' +
+            '<td class="py-2.5 px-4 text-center">' + pill + '</td>' +
+            '<td class="py-2.5 px-4 text-right font-bold text-slate-900 tabular-nums">' + fmtYen(Number(it.amount) || 0) + '</td>' +
+            '<td class="py-2.5 px-4 whitespace-normal">' + esc(it.memo) + '</td>' +
+            '<td class="py-2.5 px-4 text-center"><button type="button" class="text-sky-700 font-bold mr-2" onclick="ledgerEdit(\'' + esc(it.id) + '\')">수정</button>' +
+            '<button type="button" class="text-rose-600 font-bold" onclick="ledgerDelete(\'' + esc(it.id) + '\')">삭제</button></td></tr>';
+        }).join('');
+      }
+      let card = 0, cash = 0;
+      items.forEach(it => { const a = Number(it.amount) || 0; if (it.pay === 'cash') cash += a; else card += a; });
+      const total = card + cash, left = LEDGER_BUDGET_YEN - total;
+      const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      set('ledgerTotal', fmtYen(total));
+      set('ledgerTotalKrw', '약 ' + Math.round(total * KRW_PER_YEN).toLocaleString('ko-KR') + '원');
+      set('ledgerCard', fmtYen(card));
+      set('ledgerCash', fmtYen(cash));
+      set('ledgerLeft', fmtYen(left));
+      set('ledgerLeftPct', left >= 0 ? Math.round(left / LEDGER_BUDGET_YEN * 100) + '% 남음' : '예산 초과');
+      ledgerRenderStatus();
+    }
+
+    function ledgerRenderStatus() {
+      const el = document.getElementById('syncStatus');
+      if (!el) return;
+      const n = Object.keys(ledger.pending).length;
+      let text, cls;
+      if (!ledgerBase()) { text = '📱 이 기기에만 저장 중 (온라인 저장 미설정)'; cls = 'bg-slate-200 text-slate-700'; }
+      else if (!navigator.onLine) { text = n ? '📴 오프라인 · ' + n + '건 업로드 대기 (연결되면 자동 저장)' : '📴 오프라인 · 기기에 저장됨'; cls = 'bg-amber-100 text-amber-800'; }
+      else if (ledger.error) { text = '⚠️ 온라인 저장 실패: ' + ledger.error + (n ? ' · ' + n + '건 대기' : ''); cls = 'bg-rose-100 text-rose-700'; }
+      else if (n) { text = '⏳ 온라인에 저장 중… (' + n + '건)'; cls = 'bg-sky-100 text-sky-800'; }
+      else if (ledger.connected) { text = '☁️ 온라인 저장 완료 · 실시간 동기화 중'; cls = 'bg-emerald-100 text-emerald-800'; }
+      else { text = '🔄 온라인 연결 중…'; cls = 'bg-sky-100 text-sky-800'; }
+      el.textContent = text;
+      el.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-bold ' + cls;
+    }
+
+    function ledgerSet(id, value) {
+      ledger.pending[id] = value; // 먼저 기기에 저장
+      ledgerPersist();
+      ledgerRender();
+      ledgerFlush();
+    }
+
+    async function ledgerFlush() {
+      const base = ledgerBase();
+      if (!base || ledger.flushing || !navigator.onLine) return ledgerRenderStatus();
+      ledger.flushing = true;
+      try {
+        for (const id of Object.keys(ledger.pending)) {
+          const value = ledger.pending[id];
+          const res = await fetch(base + '/' + encodeURIComponent(id) + '.json', value === null
+            ? { method: 'DELETE' }
+            : { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
+          if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? '접근 권한 없음 (DB 규칙 확인)' : '서버 응답 ' + res.status);
+          if (ledger.pending[id] === value) {      // 업로드 중에 다시 수정되지 않았다면 대기 목록에서 제거
+            delete ledger.pending[id];
+            if (value === null) delete ledger.remote[id]; else ledger.remote[id] = value;
+          }
+          ledger.error = '';
+          ledgerPersist();
+        }
+      } catch (e) {
+        ledger.error = navigator.onLine ? (e.message || '연결 오류') : '';
+        ledgerScheduleRetry();
+      } finally {
+        ledger.flushing = false;
+        ledgerRender();
+      }
+      if (Object.keys(ledger.pending).length && !ledger.error) ledgerFlush();
+    }
+
+    function ledgerScheduleRetry() {
+      clearTimeout(ledger.retryTimer);
+      ledger.retryTimer = setTimeout(() => { ledgerFlush(); if (!ledger.stream) ledgerConnect(); }, 15000);
+    }
+
+    // Firebase REST 스트리밍(Server-Sent Events)으로 다른 기기 변경사항 실시간 수신
+    function ledgerApply(path, data, isPatch) {
+      const parts = (path || '/').split('/').filter(Boolean);
+      if (!parts.length) {
+        if (isPatch) Object.entries(data || {}).forEach(([k, v]) => { if (v === null) delete ledger.remote[k]; else ledger.remote[k] = v; });
+        else ledger.remote = data && typeof data === 'object' ? data : {};
+      } else {
+        const id = parts[0];
+        if (parts.length === 1) {
+          if (data === null) delete ledger.remote[id];
+          else ledger.remote[id] = isPatch ? Object.assign({}, ledger.remote[id], data) : data;
+        } else {
+          const entry = Object.assign({}, ledger.remote[id]);
+          entry[parts[1]] = data;
+          ledger.remote[id] = entry;
+        }
+      }
+      ledgerPersist();
+      ledgerRender();
+    }
+
+    function ledgerConnect() {
+      if (ledger.stream) { ledger.stream.close(); ledger.stream = null; }
+      ledger.connected = false;
+      const base = ledgerBase();
+      if (!base || !navigator.onLine || !window.EventSource) return ledgerRenderStatus();
+      const es = new EventSource(base + '.json');
+      ledger.stream = es;
+      const onData = isPatch => ev => {
+        try { const msg = JSON.parse(ev.data); ledger.connected = true; ledger.error = ''; ledgerApply(msg.path, msg.data, isPatch); } catch (e) {}
+      };
+      es.addEventListener('put', onData(false));
+      es.addEventListener('patch', onData(true));
+      es.addEventListener('cancel', () => { ledger.error = '접근 권한 없음 (DB 규칙 확인)'; es.close(); ledger.stream = null; ledgerRenderStatus(); });
+      es.onopen = () => { ledger.connected = true; ledgerRenderStatus(); };
+      es.onerror = () => {
+        ledger.connected = false;
+        if (es.readyState === EventSource.CLOSED) { ledger.stream = null; if (navigator.onLine) ledgerScheduleRetry(); }
+        ledgerRenderStatus();
+      };
+    }
+
+    function ledgerResetForm() {
+      const f = document.getElementById('ledgerForm');
+      const day = f.day.value, pay = f.pay.value;
+      f.reset(); f.id.value = ''; f.day.value = day; f.pay.value = pay;
+      document.getElementById('ledgerSubmit').textContent = '+ 지출 추가';
+      document.getElementById('ledgerCancel').classList.add('hidden');
+    }
+
+    function ledgerEdit(id) {
+      const it = ledgerEntries().find(x => x.id === id);
+      if (!it) return;
+      const f = document.getElementById('ledgerForm');
+      f.id.value = id; f.day.value = it.day; f.pay.value = it.pay; f.place.value = it.place || '';
+      f.amount.value = (Number(it.amount) || 0).toLocaleString('ko-KR'); f.memo.value = it.memo || '';
+      document.getElementById('ledgerSubmit').textContent = '✓ 수정 저장';
+      document.getElementById('ledgerCancel').classList.remove('hidden');
+      f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function ledgerDelete(id) {
+      const it = ledgerEntries().find(x => x.id === id);
+      if (!it || !confirm('"' + it.place + ' ' + fmtYen(Number(it.amount) || 0) + '" 항목을 삭제할까요?')) return;
+      ledgerSet(id, null);
+    }
+
+    function ledgerOpenSettings() {
+      const cur = ledgerDbUrl();
+      const v = prompt('온라인 저장소 주소(Firebase Realtime Database URL)를 입력하세요.\n예) https://내프로젝트-default-rtdb.asia-southeast1.firebasedatabase.app\n\n함께 볼 기기마다 같은 주소를 넣으면 서로 실시간으로 동기화됩니다. 비우면 이 기기에만 저장됩니다.', cur);
+      if (v === null) return;
+      const url = v.trim();
+      if (url && !/^https:\/\/[^\s/]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(url)) { alert('Firebase Realtime Database 주소 형식이 아닙니다.'); return; }
+      if (url) localStorage.setItem(LS_URL_KEY, url); else localStorage.removeItem(LS_URL_KEY);
+      // 다른 저장소로 바꾸면 지금 보이는 항목을 새 저장소에 올리도록 대기 목록에 넣음
+      if (url && url.replace(/\/+$/, '') !== cur) {
+        ledgerEntries().forEach(it => { const { id, ...v2 } = it; ledger.pending[id] = v2; });
+        ledger.remote = {};
+        ledgerPersist();
+      }
+      ledger.error = '';
+      ledgerConnect();
+      ledgerFlush();
+    }
+
+    document.getElementById('ledgerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      const amount = parseInt(String(f.amount.value).replace(/[^0-9]/g, ''), 10);
+      if (!f.place.value.trim() || !amount) { alert('사용처와 금액을 입력해 주세요.'); return; }
+      const id = f.id.value || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+      const prev = ledgerEntries().find(x => x.id === id);
+      ledgerSet(id, {
+        day: f.day.value, pay: f.pay.value === 'cash' ? 'cash' : 'card',
+        place: f.place.value.trim(), amount, memo: f.memo.value.trim(),
+        createdAt: prev && prev.createdAt ? prev.createdAt : Date.now(), updatedAt: Date.now(),
+      });
+      ledgerResetForm();
+    });
+    document.querySelector('#ledgerForm [name=amount]').addEventListener('input', e => {
+      const n = e.target.value.replace(/[^0-9]/g, '');
+      e.target.value = n ? Number(n).toLocaleString('ko-KR') : '';
+    });
+
+    window.addEventListener('online', () => { ledger.error = ''; ledgerConnect(); ledgerFlush(); });
+    window.addEventListener('offline', () => { if (ledger.stream) { ledger.stream.close(); ledger.stream = null; } ledger.connected = false; ledgerRenderStatus(); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && navigator.onLine) { if (!ledger.stream) ledgerConnect(); ledgerFlush(); } });
+
+    ledgerRender();
+    ledgerConnect();
+    ledgerFlush();
+
+    // 오프라인(비행기모드)에서도 페이지가 열리도록 서비스워커 등록
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
   </script>
 </body>
